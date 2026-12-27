@@ -45,6 +45,12 @@ export interface FleetSummary {
   byPlatform: Record<string, number>;
 }
 
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) end -= 1;
+  return value.slice(0, end);
+}
+
 /**
  * The canonical typed client for the DarbotLM Scout control plane (scout-api),
  * served by the gateway under `/scout`. Includes retries, typed errors, and
@@ -56,7 +62,7 @@ export class ScoutClient {
   private readonly http: HttpOptions;
 
   constructor(options: ScoutClientOptions = {}) {
-    this.baseUrl = (options.baseUrl ?? "http://localhost:9000").replace(/\/+$/, "");
+    this.baseUrl = trimTrailingSlashes(options.baseUrl ?? "http://localhost:9000");
     this.base = this.baseUrl + "/scout";
     const f = options.fetch ?? globalThis.fetch;
     if (!f) throw new Error("No fetch implementation available; pass options.fetch");
