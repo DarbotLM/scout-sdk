@@ -4,8 +4,13 @@
   "private": true,
   "description": "Workspace for scout-sdk - the canonical SDK for the DarbotLM Scout control plane.",
   "license": "MIT",
-  "workspaces": ["packages/*", "docs"],
-  "engines": { "node": ">=20" },
+  "workspaces": [
+    "packages/*",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "overrides": {
     "body-parser": "2.4.0",
     "brace-expansion": "5.1.4",
@@ -31,7 +36,9 @@
     "webpack": "5.113.0",
     "webpack-dev-middleware": "8.8.0",
     "websocket-driver": "0.8.3",
-    "ws": "8.23.2"
+    "ws": "8.23.4",
+    "domutils": "4.1.0",
+    "parse5": "8.1.1"
   },
   "scripts": {
     "build": "tsc -b",
